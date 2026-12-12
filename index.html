@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Учебный центр «Вектор» — обучение, курсы и запись на консультацию</title>
+  <meta
+    name="description"
+    content="Учебный центр «Вектор»: очные и онлайн-курсы, небольшие группы, практика с первого занятия. Оставьте контакт для бесплатной консультации и записи на пробный урок."
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="header" id="top">
+    <div class="container header__inner">
+      <a href="#top" class="logo" aria-label="Учебный центр Вектор — на главную">
+        <span class="logo__mark" aria-hidden="true">В</span>
+        <span class="logo__text">
+          <strong>Вектор</strong>
+          <span>Учебный центр</span>
+        </span>
+      </a>
+
+      <nav class="nav" id="mainNav" aria-label="Основная навигация">
+        <a href="#courses" class="nav__link">Курсы</a>
+        <a href="#benefits" class="nav__link">Преимущества</a>
+        <a href="#process" class="nav__link">Как учим</a>
+        <a href="#reviews" class="nav__link">Отзывы</a>
+        <a href="#contact" class="nav__link">Контакты</a>
+      </nav>
+
+      <div class="header__actions">
+        <a href="tel:+79990000000" class="header__phone">+7 (999) 000-00-00</a>
+        <a href="#contact" class="btn btn--primary btn--sm">Оставить заявку</a>
+        <button
+          class="burger"
+          id="burgerBtn"
+          type="button"
+          aria-label="Открыть меню"
+          aria-expanded="false"
+          aria-controls="mainNav"
+        >
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero__grid">
+        <div class="hero__content">
+          <div class="badge">Открыт набор на новые потоки • Очно и онлайн</div>
+          <h1 class="hero__title">
+            Современное обучение, которое даёт уверенные практические навыки
+          </h1>
+          <p class="hero__subtitle">
+            Помогаем школьникам, студентам и взрослым освоить востребованные направления,
+            подготовиться к экзаменам и выйти на новый уровень знаний. Оставьте контакт —
+            подберём программу и пригласим на бесплатный пробный урок.
+          </p>
+
+          <div class="hero__cta">
+            <a href="#contact" class="btn btn--primary btn--lg">Получить консультацию</a>
+            <a href="#courses" class="btn btn--ghost btn--lg">Выбрать направление</a>
+          </div>
+
+          <div class="hero__stats" aria-label="Ключевые показатели центра">
+            <div class="stat">
+              <strong>1 800+</strong>
+              <span>выпускников за 5 лет</span>
+            </div>
+            <div class="stat">
+              <strong>до 12 чел.</strong>
+              <span>в каждой учебной группе</span>
+            </div>
+            <div class="stat">
+              <strong>94%</strong>
+              <span>учеников рекомендуют нас</span>
+            </div>
+          </div>
+        </div>
+
+        <aside class="hero__card" aria-label="Быстрая запись">
+          <div class="hero-card__header">
+            <span class="hero-card__dot"></span>
+            <span>Бесплатная консультация методиста</span>
+          </div>
+          <h2 class="hero-card__title">Не знаете, с чего начать?</h2>
+          <p class="hero-card__desc">
+            Оставьте номер телефона или ник в мессенджере — мы свяжемся в течение 15 минут
+            в рабочее время и поможем подобрать группу.
+          </p>
+
+          <form class="quick-form" id="quickForm" novalidate>
+            <div class="field">
+              <label for="quickName">Ваше имя</label>
+              <input
+                type="text"
+                id="quickName"
+                name="name"
+                placeholder="Например, Анна"
+                autocomplete="name"
+                required
+              />
+            </div>
+            <div class="field">
+              <label for="quickPhone">Телефон или Telegram</label>
+              <input
+                type="text"
+                id="quickPhone"
+                name="contact"
+                placeholder="+7 (999) 123-45-67 или @username"
+                required
+              />
+            </div>
+            <button type="submit" class="btn btn--primary btn--full">
+              Перезвоните мне
+            </button>
+            <p class="quick-form__note" id="quickFormMessage" role="status" aria-live="polite">
+              Нажимая кнопку, вы соглашаетесь на обработку контактных данных.
+            </p>
+          </form>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Courses -->
+    <section class="section" id="courses">
+      <div class="container">
+        <div class="section__head">
+          <div>
+            <span class="section__eyebrow">Программы обучения</span>
+            <h2 class="section__title">Выберите подходящее направление</h2>
+          </div>
+          <div class="filters" role="tablist" aria-label="Фильтр курсов по категориям">
+            <button class="filter-btn is-active" type="button" data-filter="all">Все</button>
+            <button class="filter-btn" type="button" data-filter="it">IT и программирование</button>
+            <button class="filter-btn" type="button" data-filter="lang">Языки</button>
+            <button class="filter-btn" type="button" data-filter="exam">Подготовка к экзаменам</button>
+            <button class="filter-btn" type="button" data-filter="design">Дизайн и маркетинг</button>
+          </div>
+        </div>
+
+        <div class="courses-grid" id="coursesGrid">
+          <article class="course-card" data-category="it">
+            <div class="course-card__top">
+              <span class="tag tag--blue">IT и разработка</span>
+              <span class="course-card__format">Очно / Онлайн</span>
+            </div>
+            <h3 class="course-card__title">Python с нуля до первых проектов</h3>
+            <p class="course-card__desc">
+              Основы программирования, работа с данными, Telegram-боты и автоматизация задач
+              с проверкой кода от наставника.
+            </p>
+            <ul class="course-card__meta">
+              <li>Длительность: 4 месяца</li>
+              <li>2 раза в неделю по 90 минут</li>
+            </ul>
+            <div class="course-card__footer">
+              <div class="course-card__price">
+                <span>от 7 900 ₽/мес</span>
+              </div>
+              <button
+                type="button"
+                class="btn btn--outline btn--sm js-select-course"
+                data-course="Python с нуля до первых проектов"
+              >
+                Записаться
+              </button>
+            </div>
+          </article>
+
+          <article class="course-card" data-category="it">
+            <div class="course-card__top">
+              <span class="tag tag--blue">Веб-разработка</span>
+              <span class="course-card__format">Очно / Онлайн</span>
+            </div>
+            <h3 class="course-card__title">Frontend: HTML, CSS, JavaScript</h3>
+            <p class="course-card__desc">
+              Создадите 4 полноценных адаптивных сайта в портфолио, разберёте верстку,
+              анимации и взаимодействие с сервером.
+            </p>
+            <ul class="course-card__meta">
+              <li>Длительность: 5 месяцев</li>
+              <li>Личный разбор домашних работ</li>
+            </ul>
+            <div class="course-card__footer">
+              <div class="course-card__price">
+                <span>от 8 500 ₽/мес</span>
+              </div>
+              <button
+                type="button"
+                class="btn btn--outline btn--sm js-select-course"
+                data-course="Frontend: HTML, CSS, JavaScript"
+              >
+                Записаться
+              </button>
+            </div>
+          </article>
+
+          <article class="course-card" data-category="lang">
+            <div class="course-card__top">
+              <span class="tag tag--green">Иностранные языки</span>
+              <span class="course-card__format">Очно / Онлайн</span>
+            </div>
+            <h3 class="course-card__title">Разговорный английский (A1–B2)</h3>
+            <p class="course-card__desc">
+              Преодоление языкового барьера, живая лексика, разговорные клубы по выходным
+              и регулярная практика аудирования.
+            </p>
+            <ul class="course-card__meta">
+              <li>Длительность: 3–6 месяцев</li>
+              <li>Определение уровня перед стартом</li>
+            </ul>
+            <div class="course-card__footer">
+              <div class="course-card__price">
+                <span>от 6 800 ₽/мес</span>
+              </div>
+              <button
+                type="button"
+                class="btn btn--outline btn--sm js-select-course"
+                data-course="Разговорный английский (A1–B2)"
+              >
+                Записаться
+              </button>
+            </div>
+          </article>
+
+          <article class="course-card" data-category="exam">
+            <div class="course-card__top">
+              <span class="tag tag--amber">Экзамены</span>
+              <span class="course-card__format">Мини-группы</span>
+            </div>
+            <h3 class="course-card__title">Подготовка к ОГЭ и ЕГЭ</h3>
+            <p class="course-card__desc">
+              Математика, информатика, русский язык и обществознание. Регулярные пробники
+              в формате экзамена и разбор сложных заданий.
+            </p>
+            <ul class="course-card__meta">
+              <li>Длительность: 6–9 месяцев</li>
+              <li>Отчёты об успеваемости для родителей</li>
+            </ul>
+            <div class="course-card__footer">
+              <div class="course-card__price">
+                <span>от 7 200 ₽/мес</span>
+              </div>
+              <button
+                type="button"
+                class="btn btn--outline btn--sm js-select-course"
+                data-course="Подготовка к ОГЭ и ЕГЭ"
+              >
+                Записаться
+              </button>
+            </div>
+          </article>
+
+          <article class="course-card" data-category="design">
+            <div class="course-card__top">
+              <span class="tag tag--purple">Дизайн</span>
+              <span class="course-card__format">Очно / Онлайн</span>
+            </div>
+            <h3 class="course-card__title">Графический и веб-дизайн в Figma</h3>
+            <p class="course-card__desc">
+              Композиция, типографика, дизайн интерфейсов, прототипирование и оформление
+              презентационных кейсов для клиентов.
+            </p>
+            <ul class="course-card__meta">
+              <li>Длительность: 4 месяца</li>
+              <li>Итоговый дипломный проект</li>
+            </ul>
+            <div class="course-card__footer">
+              <div class="course-card__price">
+                <span>от 8 200 ₽/мес</span>
+              </div>
+              <button
+                type="button"
+                class="btn btn--outline btn--sm js-select-course"
+                data-course="Графический и веб-дизайн в Figma"
+              >
+                Записаться
+              </button>
+            </div>
+          </article>
+
+          <article class="course-card" data-category="design">
+            <div class="course-card__top">
+              <span class="tag tag--purple">Маркетинг</span>
+              <span class="course-card__format">Онлайн</span>
+            </div>
+            <h3 class="course-card__title">Интернет-маркетинг и продвижение</h3>
+            <p class="course-card__desc">
+              Настройка рекламы, аналитика, контент-стратегия и работа с воронками продаж
+              на реальных учебных проектах.
+            </p>
+            <ul class="course-card__meta">
+              <li>Длительность: 3 месяца</li>
+              <li>Шаблоны отчётов и чек-листы</li>
+            </ul>
+            <div class="course-card__footer">
+              <div class="course-card__price">
+                <span>от 7 500 ₽/мес</span>
+              </div>
+              <button
+                type="button"
+                class="btn btn--outline btn--sm js-select-course"
+                data-course="Интернет-маркетинг и продвижение"
+              >
+                Записаться
+              </button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Benefits -->
+    <section class="section section--muted" id="benefits">
+      <div class="container">
+        <div class="section__head section__head--center">
+          <span class="section__eyebrow">Почему выбирают «Вектор»</span>
+          <h2 class="section__title">Комфортная среда для результата</h2>
+        </div>
+
+        <div class="benefits-grid">
+          <div class="benefit-card">
+            <div class="benefit-card__icon" aria-hidden="true">01</div>
+            <h3>Небольшие группы</h3>
+            <p>До 12 человек в группе — преподаватель успевает уделить внимание каждому ученику и ответить на все вопросы.</p>
+          </div>
+          <div class="benefit-card">
+            <div class="benefit-card__icon" aria-hidden="true">02</div>
+            <h3>Практика с первого урока</h3>
+            <p>Минимум сухой теории: 75% времени занятия занимают практические задания, кейсы и разбор реальных задач.</p>
+          </div>
+          <div class="benefit-card">
+            <div class="benefit-card__icon" aria-hidden="true">03</div>
+            <h3>Гибкое расписание</h3>
+            <p>Утренние, вечерние группы и занятия по выходным. Если пропустили урок — доступна видеозапись и конспект.</p>
+          </div>
+          <div class="benefit-card">
+            <div class="benefit-card__icon" aria-hidden="true">04</div>
+            <h3>Сертификат и поддержка</h3>
+            <p>После окончания выдаём сертификат, помогаем оформить портфолио и поддерживаем в закрытом чате выпускников.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Process -->
+    <section class="section" id="process">
+      <div class="container">
+        <div class="section__head section__head--center">
+          <span class="section__eyebrow">Старт за 4 шага</span>
+          <h2 class="section__title">Как начать обучение</h2>
+        </div>
+
+        <div class="steps-grid">
+          <div class="step-card">
+            <span class="step-card__num">Шаг 1</span>
+            <h3>Оставляете заявку</h3>
+            <p>Заполните форму ниже — укажите имя, телефон или удобный мессенджер.</p>
+          </div>
+          <div class="step-card">
+            <span class="step-card__num">Шаг 2</span>
+            <h3>Консультация и тест</h3>
+            <p>Методист уточнит ваши цели, уровень и подберёт подходящую группу.</p>
+          </div>
+          <div class="step-card">
+            <span class="step-card__num">Шаг 3</span>
+            <h3>Пробное занятие</h3>
+            <p>Познакомитесь с преподавателем и форматом урока бесплатно до оплаты.</p>
+          </div>
+          <div class="step-card">
+            <span class="step-card__num">Шаг 4</span>
+            <h3>Выход на результат</h3>
+            <p>Занимаетесь по понятному плану и закрепляете знания на практике.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Reviews -->
+    <section class="section section--muted" id="reviews">
+      <div class="container">
+        <div class="section__head section__head--center">
+          <span class="section__eyebrow">Отзывы учеников</span>
+          <h2 class="section__title">Истории тех, кто уже прошёл обучение</h2>
+        </div>
+
+        <div class="reviews-grid">
+          <blockquote class="review-card">
+            <p>
+              «Пришла на курс по Python совсем с нуля. Очень понравилось, что домашние
+              задания не просто ставят "зачёт", а подробно комментируют и подсказывают, как
+              написать код аккуратнее.»
+            </p>
+            <footer>
+              <strong>Мария Соколова</strong>
+              <span>Выпускница курса Python</span>
+            </footer>
+          </blockquote>
+
+          <blockquote class="review-card">
+            <p>
+              «Сын занимался подготовкой к ЕГЭ по информатике и математике. Удобно, что
+              каждый месяц приходил понятный отчёт по прогрессу. Экзамены сдал на 88 и 84 балла.»
+            </p>
+            <footer>
+              <strong>Алексей Громов</strong>
+              <span>Родитель ученика</span>
+            </footer>
+          </blockquote>
+
+          <blockquote class="review-card">
+            <p>
+              «После 4 месяцев разговорного английского наконец перестал бояться созвонов
+              с зарубежными заказчиками. Атмосфера на занятиях живая и дружелюбная.»
+            </p>
+            <footer>
+              <strong>Дмитрий Орлов</strong>
+              <span>Курс разговорного английского</span>
+            </footer>
+          </blockquote>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main Contact Form -->
+    <section class="section contact-section" id="contact">
+      <div class="container contact-grid">
+        <div class="contact-info">
+          <span class="section__eyebrow">Обратная связь</span>
+          <h2 class="section__title">Оставьте заявку на консультацию</h2>
+          <p class="contact-info__lead">
+            Заполните контактные данные — мы ответим на вопросы по программе, стоимости,
+            расписанию ближайших групп и запишем на бесплатный пробный урок.
+          </p>
+
+          <div class="contact-list">
+            <div class="contact-item">
+              <span class="contact-item__label">Телефон</span>
+              <a href="tel:+79990000000" class="contact-item__value">+7 (999) 000-00-00</a>
+            </div>
+            <div class="contact-item">
+              <span class="contact-item__label">Электронная почта</span>
+              <a href="mailto:hello@vector-edu.ru" class="contact-item__value">hello@vector-edu.ru</a>
+            </div>
+            <div class="contact-item">
+              <span class="contact-item__label">Адрес учебного центра</span>
+              <span class="contact-item__value">ул. Примерная, д. 25, офис 304</span>
+            </div>
+            <div class="contact-item">
+              <span class="contact-item__label">График работы</span>
+              <span class="contact-item__value">Пн–Сб: 09:00 – 21:00</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="contact-card">
+          <form id="leadForm" class="lead-form" novalidate>
+            <h3 class="lead-form__title">Заявка на обучение</h3>
+
+            <div class="form-row">
+              <div class="field">
+                <label for="fullName">Ваше имя <span class="req">*</span></label>
+                <input
+                  type="text"
+                  id="fullName"
+                  name="fullName"
+                  placeholder="Как к вам обращаться?"
+                  autocomplete="name"
+                  required
+                />
+                <span class="field__error" data-error-for="fullName"></span>
+              </div>
+
+              <div class="field">
+                <label for="phone">Номер телефона <span class="req">*</span></label>
+                <input
+                  type="tel"
+                  id="phone"
+                  name="phone"
+                  placeholder="+7 (999) 123-45-67"
+                  autocomplete="tel"
+                  required
+                />
+                <span class="field__error" data-error-for="phone"></span>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="field">
+                <label for="email">Email или Telegram</label>
+                <input
+                  type="text"
+                  id="email"
+                  name="contactExtra"
+                  placeholder="@username или mail@example.com"
+                />
+              </div>
+
+              <div class="field">
+                <label for="preferredChannel">Как удобнее связаться</label>
+                <select id="preferredChannel" name="preferredChannel">
+                  <option value="Звонок по телефону">Звонок по телефону</option>
+                  <option value="Telegram">Telegram</option>
+                  <option value="WhatsApp">WhatsApp</option>
+                  <option value="Электронная почта">Электронная почта</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="field">
+                <label for="courseSelect">Интересующее направление</label>
+                <select id="courseSelect" name="course">
+                  <option value="Помогите подобрать программу">Помогите подобрать программу</option>
+                  <option value="Python с нуля до первых проектов">Python с нуля до первых проектов</option>
+                  <option value="Frontend: HTML, CSS, JavaScript">Frontend: HTML, CSS, JavaScript</option>
+                  <option value="Разговорный английский (A1–B2)">Разговорный английский (A1–B2)</option>
+                  <option value="Подготовка к ОГЭ и ЕГЭ">Подготовка к ОГЭ и ЕГЭ</option>
+                  <option value="Графический и веб-дизайн в Figma">Графический и веб-дизайн в Figma</option>
+                  <option value="Интернет-маркетинг и продвижение">Интернет-маркетинг и продвижение</option>
+                </select>
+              </div>
+
+              <div class="field">
+                <label for="studyFormat">Формат занятий</label>
+                <select id="studyFormat" name="format">
+                  <option value="Очно в учебном центре">Очно в учебном центре</option>
+                  <option value="Онлайн">Онлайн</option>
+                  <option value="Пока не определился">Пока не определился</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="comment">Комментарий или вопрос</label>
+              <textarea
+                id="comment"
+                name="comment"
+                rows="3"
+                placeholder="Например: интересует вечерняя группа или обучение для школьника 9 класса"
+              ></textarea>
+            </div>
+
+            <label class="checkbox">
+              <input type="checkbox" id="consent" name="consent" checked required />
+              <span>
+                Соглашаюсь с
+                <button type="button" class="link-btn" id="openPrivacyBtn">политикой конфиденциальности</button>
+                и обработкой контактных данных
+              </span>
+            </label>
+            <span class="field__error" data-error-for="consent"></span>
+
+            <button type="submit" class="btn btn--primary btn--lg btn--full" id="submitLeadBtn">
+              Отправить заявку
+            </button>
+          </form>
+
+          <div class="lead-success" id="leadSuccess" hidden>
+            <div class="lead-success__icon" aria-hidden="true">✓</div>
+            <h3>Заявка успешно отправлена!</h3>
+            <p id="leadSuccessSummary">
+              Спасибо! Наш методист свяжется с вами в ближайшее время.
+            </p>
+            <button type="button" class="btn btn--outline" id="resetLeadBtn">
+              Отправить ещё одну заявку
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <div class="footer__brand">
+        <strong>Учебный центр «Вектор»</strong>
+        <p>Очные и онлайн-курсы для школьников, студентов и взрослых.</p>
+      </div>
+      <div class="footer__links">
+        <a href="#courses">Курсы</a>
+        <a href="#benefits">Преимущества</a>
+        <a href="#contact">Оставить контакт</a>
+        <button type="button" class="link-btn link-btn--muted" id="footerPrivacyBtn">
+          Политика конфиденциальности
+        </button>
+      </div>
+      <div class="footer__copy">
+        © <span id="currentYear">2026</span> Учебный центр «Вектор»
+      </div>
+    </div>
+  </footer>
+
+  <!-- Privacy Modal -->
+  <div class="modal" id="privacyModal" role="dialog" aria-modal="true" aria-labelledby="privacyTitle" hidden>
+    <div class="modal__backdrop" data-close-modal></div>
+    <div class="modal__content">
+      <div class="modal__head">
+        <h3 id="privacyTitle">Политика конфиденциальности</h3>
+        <button type="button" class="modal__close" aria-label="Закрыть окно" data-close-modal>×</button>
+      </div>
+      <div class="modal__body">
+        <p>
+          Учебный центр «Вектор» собирает указанные в форме контактные данные (имя, номер
+          телефона, адрес электронной почты или ник в мессенджере) исключительно для
+          обратной связи, консультации по учебным программам и записи на занятия.
+        </p>
+        <p>
+          Контактные данные не передаются третьим лицам, за исключением случаев,
+          предусмотренных законодательством. Вы можете отозвать согласие, написав на
+          адрес <strong>hello@vector-edu.ru</strong>.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
