@@ -29,6 +29,11 @@ html {
   scroll-behavior: smooth;
 }
 
+/* Якоря не прячутся под закреплённой шапкой */
+main section[id] {
+  scroll-margin-top: 80px;
+}
+
 body {
   margin: 0;
   font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
@@ -854,6 +859,7 @@ a.contact-item__value:hover {
 }
 
 .footer__copy {
+  margin: 0;
   font-size: 13px;
   color: var(--text-muted);
 }
@@ -945,7 +951,7 @@ a.contact-item__value:hover {
   }
 }
 
-@media (max-width: 768px) {
+@media (max-width: 700px) {
   .burger {
     display: flex;
   }
@@ -967,7 +973,9 @@ a.contact-item__value:hover {
   .nav.is-open {
     display: flex;
   }
+}
 
+@media (max-width: 768px) {
   .hero {
     padding: 40px 0 54px;
   }

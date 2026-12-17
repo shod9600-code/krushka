@@ -155,7 +155,7 @@ try {
                 continue
             }
 
-            if ($request.HttpMethod -eq "POST" -and $path -eq "/api/leads") {
+            if ($request.HttpMethod -eq "POST" -and ($path -eq "/api/leads" -or $path -eq "/api/ariza")) {
                 $reader = New-Object System.IO.StreamReader($request.InputStream, [System.Text.Encoding]::UTF8)
                 $bodyText = $reader.ReadToEnd()
                 $reader.Dispose()

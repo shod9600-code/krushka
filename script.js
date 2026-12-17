@@ -1,14 +1,6 @@
-/**
- * Настройки отправки заявок.
- * По умолчанию заявки сохраняются локально в браузере (демо-режим).
- * Чтобы получать заявки на свой сервер или в Telegram, заполните нужные поля ниже.
- */
-const CONFIG = {
-  webhookUrl: "", // Например: "https://your-server.example/api/leads"
-  telegramBotToken: "", // Для продакшена лучше отправлять через свой сервер, чтобы скрыть токен
-  telegramChatId: "",
-  storageKey: "vector_edu_leads",
-};
+// Заявки отправляются на серверную функцию /api/ariza (относительный адрес:
+// работает и локально, и на Vercel). Секретные ключи хранятся только на сервере.
+const API_URL = "/api/ariza";
 
 document.addEventListener("DOMContentLoaded", () => {
   initYear();
@@ -32,14 +24,23 @@ function initMobileNav() {
   const mainNav = document.getElementById("mainNav");
   if (!burgerBtn || !mainNav) return;
 
-  const closeMenu = () => {
-    mainNav.classList.remove("is-open");
-    burgerBtn.setAttribute("aria-expanded", "false");
+  const setOpen = (isOpen) => {
+    mainNav.classList.toggle("is-open", isOpen);
+    burgerBtn.setAttribute("aria-expanded", String(isOpen));
+    burgerBtn.setAttribute("aria-label", isOpen ? "Закрыть меню" : "Открыть меню");
   };
+  const closeMenu = () => setOpen(false);
 
   burgerBtn.addEventListener("click", () => {
-    const isOpen = mainNav.classList.toggle("is-open");
-    burgerBtn.setAttribute("aria-expanded", String(isOpen));
+    setOpen(!mainNav.classList.contains("is-open"));
+  });
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") closeMenu();
+  });
+
+  document.addEventListener("click", (event) => {
+    if (!mainNav.contains(event.target) && !burgerBtn.contains(event.target)) closeMenu();
   });
 
   mainNav.querySelectorAll("a").forEach((link) => {
@@ -70,7 +71,7 @@ function initCourseFilters() {
 function initCourseSelection() {
   const selectButtons = document.querySelectorAll(".js-select-course");
   const courseSelect = document.getElementById("courseSelect");
-  const contactSection = document.getElementById("contact");
+  const contactSection = document.getElementById("ariza");
   const fullNameInput = document.getElementById("fullName");
   const leadForm = document.getElementById("leadForm");
   const leadSuccess = document.getElementById("leadSuccess");
@@ -314,82 +315,14 @@ function isValidQuickContact(value) {
 }
 
 async function submitLead(lead) {
-  const entry = {
-    ...lead,
-    createdAt: new Date().toISOString(),
-  };
-
-  if (CONFIG.webhookUrl) {
-    const response = await fetch(CONFIG.webhookUrl, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(entry),
-    });
-    if (!response.ok) {
-      throw new Error(`Webhook error: ${response.status}`);
-    }
-    return;
+  const response = await fetch(API_URL, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(lead),
+  });
+  const data = await response.json().catch(() => ({}));
+  if (!response.ok || !data.ok) {
+    throw new Error(data.error || `Server error: ${response.status}`);
   }
-
-  const isLocalServer =
-    (window.location.protocol === "http:" || window.location.protocol === "https:") &&
-    (window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1");
-
-  if (isLocalServer) {
-    const response = await fetch("/api/leads", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(entry),
-    });
-    if (!response.ok) {
-      throw new Error(`Server error: ${response.status}`);
-    }
-    return;
-  }
-
-  if (CONFIG.telegramBotToken && CONFIG.telegramChatId) {
-    const text = formatTelegramMessage(entry);
-    const url = `https://api.telegram.org/bot${CONFIG.telegramBotToken}/sendMessage`;
-    const response = await fetch(url, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        chat_id: CONFIG.telegramChatId,
-        text,
-      }),
-    });
-    if (!response.ok) {
-      throw new Error(`Telegram API error: ${response.status}`);
-    }
-    return;
-  }
-
-  // Демо-режим: сохраняем заявку в localStorage браузера
-  saveLeadLocally(entry);
-}
-
-function saveLeadLocally(entry) {
-  try {
-    const raw = localStorage.getItem(CONFIG.storageKey);
-    const leads = raw ? JSON.parse(raw) : [];
-    leads.push(entry);
-    localStorage.setItem(CONFIG.storageKey, JSON.stringify(leads));
-  } catch (error) {
-    console.warn("Не удалось сохранить заявку в localStorage:", error);
-  }
-}
-
-function formatTelegramMessage(entry) {
-  const lines = [
-    "Новая заявка с сайта учебного центра",
-    `Источник: ${entry.source || "Сайт"}`,
-    `Имя: ${entry.name}`,
-    `Телефон: ${entry.phone}`,
-  ];
-  if (entry.contactExtra) lines.push(`Доп. контакт: ${entry.contactExtra}`);
-  if (entry.preferredChannel) lines.push(`Способ связи: ${entry.preferredChannel}`);
-  if (entry.course) lines.push(`Курс: ${entry.course}`);
-  if (entry.format) lines.push(`Формат: ${entry.format}`);
-  if (entry.comment) lines.push(`Комментарий: ${entry.comment}`);
-  return lines.join("\n");
+  return data;
 }

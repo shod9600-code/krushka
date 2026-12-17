@@ -28,16 +28,14 @@
       </a>
 
       <nav class="nav" id="mainNav" aria-label="Основная навигация">
-        <a href="#courses" class="nav__link">Курсы</a>
-        <a href="#benefits" class="nav__link">Преимущества</a>
-        <a href="#process" class="nav__link">Как учим</a>
-        <a href="#reviews" class="nav__link">Отзывы</a>
-        <a href="#contact" class="nav__link">Контакты</a>
+        <a href="#xizmatlar" class="nav__link">Услуги</a>
+        <a href="#nega-biz" class="nav__link">Почему мы</a>
+        <a href="#ariza" class="nav__link">Оставить заявку</a>
       </nav>
 
       <div class="header__actions">
         <a href="tel:+79990000000" class="header__phone">+7 (999) 000-00-00</a>
-        <a href="#contact" class="btn btn--primary btn--sm">Оставить заявку</a>
+        <a href="#ariza" class="btn btn--primary btn--sm">Оставить заявку</a>
         <button
           class="burger"
           id="burgerBtn"
@@ -56,7 +54,7 @@
 
   <main>
     <!-- Hero -->
-    <section class="hero">
+    <section class="hero" id="bosh">
       <div class="container hero__grid">
         <div class="hero__content">
           <div class="badge">Открыт набор на новые потоки • Очно и онлайн</div>
@@ -70,8 +68,8 @@
           </p>
 
           <div class="hero__cta">
-            <a href="#contact" class="btn btn--primary btn--lg">Получить консультацию</a>
-            <a href="#courses" class="btn btn--ghost btn--lg">Выбрать направление</a>
+            <a href="#ariza" class="btn btn--primary btn--lg">Получить консультацию</a>
+            <a href="#xizmatlar" class="btn btn--ghost btn--lg">Выбрать направление</a>
           </div>
 
           <div class="hero__stats" aria-label="Ключевые показатели центра">
@@ -135,7 +133,7 @@
     </section>
 
     <!-- Courses -->
-    <section class="section" id="courses">
+    <section class="section" id="xizmatlar">
       <div class="container">
         <div class="section__head">
           <div>
@@ -324,7 +322,7 @@
     </section>
 
     <!-- Benefits -->
-    <section class="section section--muted" id="benefits">
+    <section class="section section--muted" id="nega-biz">
       <div class="container">
         <div class="section__head section__head--center">
           <span class="section__eyebrow">Почему выбирают «Вектор»</span>
@@ -436,7 +434,7 @@
     </section>
 
     <!-- Main Contact Form -->
-    <section class="section contact-section" id="contact">
+    <section class="section contact-section" id="ariza">
       <div class="container contact-grid">
         <div class="contact-info">
           <span class="section__eyebrow">Обратная связь</span>
@@ -590,17 +588,16 @@
         <strong>Учебный центр «Вектор»</strong>
         <p>Очные и онлайн-курсы для школьников, студентов и взрослых.</p>
       </div>
-      <div class="footer__links">
-        <a href="#courses">Курсы</a>
-        <a href="#benefits">Преимущества</a>
-        <a href="#contact">Оставить контакт</a>
+      <nav class="footer__links" aria-label="Нижнее меню">
+        <a href="#xizmatlar">Услуги</a>
+        <a href="#ariza">Заявка</a>
         <button type="button" class="link-btn link-btn--muted" id="footerPrivacyBtn">
           Политика конфиденциальности
         </button>
-      </div>
-      <div class="footer__copy">
+      </nav>
+      <p class="footer__copy">
         © <span id="currentYear">2026</span> Учебный центр «Вектор»
-      </div>
+      </p>
     </div>
   </footer>
 

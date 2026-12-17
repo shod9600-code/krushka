@@ -1,0 +1,7 @@
+local-server.js
+data/
+.env
+arizalar.db*
+leads.csv
+server.ps1
+start.bat

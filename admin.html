@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Arizalar — admin panel</title>
+  <link rel="stylesheet" href="/styles.css" />
+  <style>
+    .admin { padding: 32px 0 60px; }
+    .admin__head { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; margin-bottom: 20px; }
+    .admin__login { max-width: 360px; margin: 60px auto; display: grid; gap: 12px; }
+    .admin__msg { min-height: 20px; font-size: 14px; color: #dc2626; }
+    .admin__table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 12px; background: #fff; }
+    .admin table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    .admin th, .admin td { padding: 10px 12px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
+    .admin th { background: #f8fafc; font-weight: 600; white-space: nowrap; }
+    .admin td.izoh { white-space: pre-line; max-width: 320px; color: var(--text-muted); }
+    .admin select { padding: 6px 8px; border: 1px solid var(--border); border-radius: 8px; font: inherit; }
+    .admin .del { border: 0; background: none; color: #dc2626; cursor: pointer; font: inherit; }
+    .admin__empty { padding: 30px; text-align: center; color: var(--text-muted); }
+  </style>
+</head>
+<body>
+  <main class="admin container">
+    <form class="admin__login" id="loginForm">
+      <h1 class="section__title">Admin panel</h1>
+      <div class="field">
+        <label for="password">Parol</label>
+        <input type="password" id="password" autocomplete="current-password" required />
+      </div>
+      <button type="submit" class="btn btn--primary">Kirish</button>
+      <p class="admin__msg" id="loginMsg" role="status"></p>
+    </form>
+
+    <section id="panel" hidden>
+      <div class="admin__head">
+        <h1 class="section__title">Arizalar <span id="count"></span></h1>
+        <div>
+          <button type="button" class="btn btn--outline btn--sm" id="refreshBtn">Yangilash</button>
+          <button type="button" class="btn btn--ghost btn--sm" id="logoutBtn">Chiqish</button>
+        </div>
+      </div>
+      <p class="admin__msg" id="panelMsg" role="status"></p>
+      <div class="admin__table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>#</th><th>Sana</th><th>Ism</th><th>Telefon</th><th>Xizmat</th><th>Izoh</th><th>Holat</th><th></th>
+            </tr>
+          </thead>
+          <tbody id="rows"></tbody>
+        </table>
+        <div class="admin__empty" id="empty" hidden>Hozircha arizalar yo'q</div>
+      </div>
+    </section>
+  </main>
+  <script src="/admin.js"></script>
+</body>
+</html>

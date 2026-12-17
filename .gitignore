@@ -1,3 +1,11 @@
 .env
+.env.local
+.vercel
+node_modules/
 leads.csv
 *.log
+arizalar.db
+arizalar.db-journal
+arizalar.db-wal
+arizalar.db-shm
+data/
